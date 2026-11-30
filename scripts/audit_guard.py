@@ -106,10 +106,20 @@ def snapshot(root, files, artifacts=(), generated=(), evidence=()):
 
 VALUE = r'[-+\u2212]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?'
 NUMBER = re.compile(rf'(?<![\w.]){VALUE}(?:%|(?!\d|\.\d))')
-CITE = re.compile(r'\\(?:[A-Za-z]*cite[A-Za-z]*|ref|label)\*?(?:\[[^\]]*\])*\{[^}]*\}|\[@[^\]]+\]')
+CITE = re.compile(
+    r'\\(?:[A-Za-z]*cite[A-Za-z]*|ref|eqref|pageref|autoref|nameref|[cC]ref|label)'
+    r'\*?(?:\[[^\]]*\])*\{[^}]*\}|\[@[^\]]+\]'
+)
 STRENGTH = re.compile(r"\b\w+n['\u2019]t\b|\b(?:may|might|can|cannot|could|always|never|not|no|none|neither|without|all|some|only|every|must|shall|proves?|suggests?|causes?|associated|at most|at least)\b", re.I)
 LONG_UNIT = r'seconds?|minutes?|hours?|Hz|kHz|MHz|bytes?|kB|MB|Gbps|Mbps|percent(?:age points?)?'
-UNIT = re.compile(rf'(?:(?<![\w.]){VALUE}[ \t]*|\b(?=(?:{LONG_UNIT})\b))(?P<unit>ns|us|[\u00b5\u03bc]s|ms|s|{LONG_UNIT})\b')
+LENGTH_UNIT = r'(?:km|cm|mm|[uµμ]m|nm|m)'
+TIME_UNIT = r'(?:ns|[uµμ]s|ms|s|h)'
+NUMBERED_UNIT = rf'{LENGTH_UNIT}(?:/{TIME_UNIT}(?:\^?[23])?)?|{TIME_UNIT}|kg|mg|g|kPa|MPa|Pa|cells?'
+UNIT_GAP = r'(?:[^\S\r\n]|~|\\[,;: ])*'
+UNIT = re.compile(
+    rf'(?:(?<![\w.]){VALUE}{UNIT_GAP}|\b(?=(?:{LONG_UNIT})\b))'
+    rf'(?P<unit>{NUMBERED_UNIT}|{LONG_UNIT})\b'
+)
 GENERATED = re.compile(r'(?im)^[ \t]*(?:%|#|//|;|<!--)[ \t]*(?:(?:this file (?:is|was)[ \t]+)?(?:auto(?:matically)?[- ]?)?generated[ \t]+(?:by|from)\b|do not edit\b|built by[ \t]+\S+\.(?:py|sh|r)\b)')
 
 

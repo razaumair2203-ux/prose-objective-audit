@@ -1,5 +1,11 @@
 # Validation scope
 
+## 30 November 2026: replacement review and token coverage
+
+The entrypoint checks consequential proposals for their effect on the central contribution, support for the exact wording, and clarity for the intended reader. In a separate two-passage test on invented materials-science results, a fresh reviewer received the revised skill, the passages and their evidence. The reviewer recovered the missed protocol threshold, the incorrect table reference and the unsupported resolution claim, and retained the supported measurements and scope. One reader and two passages cannot establish an improvement in recall or prose quality over the earlier skill.
+
+The guard now checks common numbered measurements and the arguments of additional standard LaTeX cross-reference commands. Regression fixtures cover length, pressure, speed, count units, reference targets, and unchanged meaning under different spacing. The local Python 3.12 suite ran 102 tests, with 101 passing and one skipped because Windows symlink privileges were unavailable. The checks exercise token detection and edit integrity. Users still verify resolved reference targets, macro values and the meaning of entire passages.
+
 ## 14 November 2026: helper documentation consolidation
 
 The 291-word helper overview and CLI block have been replaced in the entrypoint with a compact routing paragraph. The entrypoint is now 1,811 words, down from 2,047. Commands, rich-format binding, coverage distinctions, unavailable-compiler handling and byte-preservation guidance are maintained in `references/records.md`, with overlapping explanations merged into its existing contract. The accepted-version comparison and the earlier opening-orientation/conversational-provenance safeguards are retained. No helper implementation, record schema, UI metadata or invocation-policy change is included.

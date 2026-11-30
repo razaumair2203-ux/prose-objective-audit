@@ -65,6 +65,30 @@ class ContextTests(unittest.TestCase):
         self.edit('ms', 's', declarations=['unit'])
         self.reject('lacks mapped support')
 
+    def test_numbered_measurements_require_unit_declarations(self):
+        for source, old, new in [('Crack width is 0.50 mm.', 'mm', 'cm'),
+                                 ('The pressure was 12 kPa.', 'kPa', 'MPa'),
+                                 (r'The samples were 6\,cm wide.', 'cm', 'mm'),
+                                 ('Speed was 2 m/s.', 'm/s', 'm/h'),
+                                 ('Resolution was 2 cells.', 'cells', 'mm')]:
+            with self.subTest(source=source):
+                self.fixture(source)
+                self.edit(old, new)
+                self.reject('undeclared unit')
+
+    def test_numbered_units_do_not_match_bare_symbols_or_spacing(self):
+        self.fixture(r'The model uses m and the width is 2 mm.')
+        self.edit('uses m', 'uses n')
+        self.edit('2 mm', r'2\,mm')
+        self.assertEqual(self.check()['paper.md'], r'The model uses n and the width is 2\,mm.')
+
+    def test_common_reference_targets_require_citation_declarations(self):
+        for command in ('eqref', 'autoref', 'cref', 'Cref', 'pageref', 'nameref'):
+            with self.subTest(command=command):
+                self.fixture(f'The criterion follows from \\{command}{{one}}.')
+                self.edit('one', 'two')
+                self.reject('undeclared citation')
+
     def test_supported_minimal_unit_change_stages_exact_bytes(self):
         self.fixture('\ufeffLatency is 12 ms.\r\n\r\nThe estimator\u2019s bound holds.\r\n')
         self.edit('ms', 's', declarations=['unit'], meaning=dict(status='changed', assessment='Correct the unit from measured evidence.'),
