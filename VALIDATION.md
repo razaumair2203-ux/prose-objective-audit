@@ -1,5 +1,11 @@
 # Validation scope
 
+## 2 December 2026: evidence status and outcome definitions
+
+The entrypoint traces central claims across document locations, checks individual rows in mixed-status tables, and distinguishes the events that make up a staged outcome. These checks build on the existing criteria for consequential wording changes: effect on the contribution, support for the exact wording, and clarity for the intended reader. The validator implementation is unchanged.
+
+A separate author supplied two synthetic excerpts and their evidence. A fresh reviewer used the frozen skill to distinguish valve opening from instrument-confirmed clearance in a water-system test and to distinguish inconclusive abrasion-life equivalence from supported stiffness equivalence in a materials study. The reviewer corrected both overstatements and retained the accurate results and captions. These targeted checks exercise the revised guidance. They do not establish an improvement in general editorial accuracy. The Python 3.12 validator suite ran 102 tests, with 101 passing and one skipped because Windows symlink privileges were unavailable.
+
 ## 30 November 2026: replacement review and token coverage
 
 The entrypoint checks consequential proposals for their effect on the central contribution, support for the exact wording, and clarity for the intended reader. In a separate two-passage test on invented materials-science results, a fresh reviewer received the revised skill, the passages and their evidence. The reviewer recovered the missed protocol threshold, the incorrect table reference and the unsupported resolution claim, and retained the supported measurements and scope. One reader and two passages cannot establish an improvement in recall or prose quality over the earlier skill.
